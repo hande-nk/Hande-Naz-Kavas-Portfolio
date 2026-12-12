@@ -1,532 +1,335 @@
-"use client"; 
-//Marks this component as a Client Component so React hooks and DOM APIs can run in the browser
-
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from 'react';
-//Imports Next/React utilities and hooks
-import { useState } from "react";
-import SnakeGameLauncher from "@/app/components/SnakeGame";
+import Sticker from "@/components/Sticker";
+import Hidden from "@/components/Hidden";
+import Tile from "@/components/Logo";
+import PlatePhones from "@/components/PlatePhones";
+import ResumeButton from "@/components/ResumeButton";
+import CopyEmail from "@/components/CopyEmail";
+import DanceFloor from "@/components/DanceFloor";
+import {
+  adversarial, blink, campus, dailyClips, ending, mediumPosts, offTheClock, person, photoCount, photos, plate, tks, work,
+} from "@/content/site";
 
+function Links({ dim = true }: { dim?: boolean }) {
+  return (
+    <span className="links" style={dim ? undefined : { color: "inherit" }}>
+      {person.linkedin && <a href={person.linkedin}>LinkedIn</a>}
+      <a href={person.github}>GitHub</a>
+      <a href={person.medium}>Medium</a>
+    </span>
+  );
+}
 
 export default function Home() {
-  const [isOpen, setIsOpen] = useState(false);
-//The main page component exported for the route /.
-  const containerRef = useRef<HTMLDivElement>(null);
-  //Holds a reference to the <main> container so we can append leaf <img> nodes to it.
-
-  useEffect(() => {
-    //Runs once on mount (client-side) to spawn and animate leaves. Nothing here runs on the server.
-
-    if (typeof window === "undefined") return; 
-    //Safety guard: only execute in the browser (prevents SSR issues).
-
-    const container = containerRef.current;
-    if(!container) return;
-    //Get the DOM(Document Object Model) element and abort if it isn’t available yet
-
-    const leaves: HTMLImageElement[] = [];
-    //Optional tracking array (handy if you want to inspect or clean up later).
-    
-    {/*
-    You’re creating an array named leaves to store references to every leaf image that gets created.
-    Each time you call createLeaf(), you do this:
-        leaves.push(leaf);
-    So now the array holds a list of all <img> elements you added to the page 
-    */}
-
-    function createLeaf() {
-      const containerEl = containerRef.current; 
-      if (!containerEl) return;
-      //Defines how a single leaf is created; re-reads the ref inside the function so TypeScript is convinced it’s non-null at use time.
-
-      const leaf = document.createElement("img");
-      leaf.src = "/leaf.png";
-      leaf.className = "absolute w-6 h-6 leaf";
-      //Creates an <img> element, sets its source, and assigns Tailwind + a .leaf class (global animation styles live in globals.css).
-      leaf.style.left = Math.random() * 100 + "vw";
-      leaf.style.top = Math.random() * -20 + "vh";
-      //Random horizontal start across the viewport (vw), and above top of screen (-20vh) so leaves “enter” from off-screen.
-      //1vw = 1% of viewport width, 1vh = 1% of viewport height.
-    
-      leaf.style.animationDuration = 10 + Math.random() * 2 + "s"; 
-      //Per-leaf fall time between 3–5s to avoid uniform, robotic motion.
-
-      containerEl.appendChild(leaf);
-      leaves.push(leaf);
-      //Adds the leaf to the page and records it.
-
-
-      leaf.addEventListener("animationend", () => {
-        leaf.style.animation = "none";
-        leaf.style.top = "55vh";
-        leaf.style.transform = "rotate(360deg)";
-      });
-      //When its CSS animation finishes, freeze the leaf in place near the bottom so it stays there (no jitter, no reflows).
-
-
-      leaf.addEventListener("mouseover", () => {
-        const randomX = (Math.random() - 0.5) * 100;
-        const randomY = (Math.random() - 0.5) * 50;
-        leaf.style.transform = `translate(${randomX}px, ${randomY}px)`;
-        leaf.style.transition = "transform 0.3s ease";
-      });
-      //Interactivity: on hover, nudge the leaf slightly with a smooth transition.
-    }
-
-    const spawnInterval = setInterval(createLeaf, 150);
-    //Start spawning a new leaf every 150 ms (≈ 6–7 leaves/sec).
-
-    const stopSpawning = setTimeout(() => clearInterval(spawnInterval), 4000);
-    // stop at 4 seconds. No new leaves after this. Existing ones finish falling.
-    return () => {
-      clearInterval(spawnInterval);
-      clearTimeout(stopSpawning);
-    };
-    //Cleanup on unmount to avoid timers running after navigation
-
-  }, []);
-  //Run this effect only once on mount
-
-
-
   return (
-    <main 
-    ref={containerRef}
-    className="min-h-screen bg-black text-white p-10 overflow-hidden"
-    >
-      <section className="flex flex-col items-center text-center my-16">
-        
-
-        <div className="relative w-40 h-40 rounded-full overflow-hidden mb-6">
-          <Image
-            src="/me.jpg"
-            alt="Hande Naz Kavas"
-            fill
-            className="objec-cover"
-          />
+    <>
+      {/* hero */}
+      <section aria-labelledby="name" className="hero wrap">
+        <div>
+          <h1 id="name" className="bd">
+            Hande Naz Kavas
+          </h1>
+          <p className="lede">{person.lede}</p>
+          <div className="cta-row">
+            <ResumeButton pdf={person.resumePdf} cvHref="/cv"  />
+            <a href="#contact" className="btn btn-secondary">
+              Email me
+            </a>
+            <Links />
           </div>
-          <h1 className="text-4xl font-bold">Hande Naz Kavas</h1>
-          <p className="mt-4 max-w-2xl text-lg">
-            Computer Science student passionate about brain-computer interfaces, AI, sustainability, and software engineering. Building systems that merge neuroscience and computation, and writing about emerging technology.
+        </div>
+        <div className="hero-art">
+          <div className="hero-block" aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero-me" src="/people/hande.webp" alt="Hande Naz Kavas, smiling, in glasses and a black top" width={643} height={900} fetchPriority="high" />
+          <Sticker src="/people/looking-up.webp" width="46%" rotate={-3} style={{ left: "-6%", bottom: 0 }} />
+          <Sticker src="/people/falling-grid-7.webp" width="22%" rotate={9} style={{ left: "2%", top: 0 }} />
+        </div>
+      </section>
+
+      {/* logos */}
+      <section aria-label="Where I have studied and worked" className="logostrip">
+        <ul>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="l-tufts" src="/logos/tufts-white.svg" alt="Tufts University" style={{ height: 46, width: "auto" }} />
+          </li>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="l-bcg" src="/logos/bcg-white.svg" alt="Boston Consulting Group" style={{ height: 34, width: "auto" }} />
+          </li>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="icon" src="/logos/jumbocode-white.svg" alt="" style={{ height: 40, width: 40 }} />
+            <span className="lockup-jc">JumboCode</span>
+          </li>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="icon" src="/logos/tuftsdaily-icon.svg" alt="" style={{ height: 40, width: 40, borderRadius: 6 }} />
+            <span className="lockup-td">The Tufts Daily</span>
+          </li>
+        </ul>
+        <Hidden id="strip" src="/people/falling-grid-6.webp" width={34} rotate={-12} style={{ right: "1.2%", bottom: -14 }} />
+      </section>
+
+      {/* work */}
+      <section id="work" aria-labelledby="work-h" className="section wrap">
+        <div className="section-head">
+          <h2 id="work-h">Work</h2>
+          <Link href="/cv">Full CV</Link>
+        </div>
+        <div className="work">
+          <Sticker src="/people/three-men.webp" width={210} className="work-men" style={{ right: "14%", bottom: "100%" }} />
+          {work.map((w, i) => (
+            <article key={w.org} className="work-row">
+              <Tile tile={w.tile} />
+              <h3>
+                <span className="org">{w.org}</span>
+                {w.role}
+              </h3>
+              <div>
+                {w.body.map((b) => (
+                  <p key={b}>{b}</p>
+                ))}
+                {w.stack && <p className="label">{w.stack}</p>}
+              </div>
+              <p className="label when">
+                {w.when[0]}
+                <br />
+                {w.when[1]}
+              </p>
+              {i === work.length - 1 && <Hidden id="daily" src="/people/falling-grid-8.webp" width={36} rotate={14} style={{ left: -26, bottom: -18 }} />}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* projects */}
+      <section id="projects" aria-labelledby="proj-h" className="section wrap">
+        <div className="section-head">
+          <h2 id="proj-h">Projects</h2>
+        </div>
+        <article className="panel plate-panel on-mustard">
+          <Sticker src="/people/falling-grid-9.webp" width={140} rotate={-6} className="side" style={{ left: "38%", top: -70 }} />
+          <Hidden id="plate" src="/people/falling-grid-2.webp" width={34} rotate={8} style={{ right: 18, bottom: 14 }} />
+          <div>
+            <p className="kicker soft">{plate.status}</p>
+            <h3>Plate</h3>
+            <p className="big">{plate.line}</p>
+            <p className="soft pretty" style={{ marginBottom: 32 }}>
+              {plate.why}
+            </p>
+            <Link href="/projects/plate" className="btn btn-dark">
+              Read the case study
+            </Link>
+          </div>
+          <div>
+            <PlatePhones />
+            <p className="phones-note soft">Screens from the design, with sample data</p>
+          </div>
+        </article>
+
+        <div className="project-pair">
+          <article className="panel on-cobalt">
+            <p className="kicker soft tn">{blink.status}</p>
+            <h3>Blink-to-speech</h3>
+            <p className="big">{blink.line}</p>
+            <div className="morse" role="img" aria-label="Four short blinks and two short blinks decode to the letters H and I">
+              <svg aria-hidden="true" width="46" height="28" viewBox="0 0 46 28" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round">
+                <path d="M2 14C9 4 37 4 44 14C37 24 9 24 2 14Z" />
+                <circle cx="23" cy="14" r="5" />
+              </svg>
+              <span className="dots"><i className="dot" /><i className="dot" /><i className="dot" /><i className="dot" /></span>
+              <span className="dots"><i className="dot" /><i className="dot" /></span>
+              <span className="word">HI</span>
+            </div>
+            <p className="soft pretty" style={{ fontSize: 15 }}>{blink.how}</p>
+            <p className="links">
+              <a href={blink.writeup}>Write-up</a>
+              <Link href="/arts#games">Try the decoder</Link>
+            </p>
+          </article>
+          <article className="panel on-mint">
+            <p className="kicker soft">{adversarial.status}</p>
+            <h3>Adversarial perception</h3>
+            <p className="big">{adversarial.line}</p>
+            <div className="detect">
+              <figure>
+                <div className="frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/photos/lisbon.webp" alt="A sailboat on the Tagus under a suspension bridge" loading="lazy" />
+                  <span className="box" style={{ left: "24%", top: "50%", width: "72%", height: "34%" }}><b>boat</b></span>
+                  <span className="box below" style={{ left: "2%", top: "4%", width: "96%", height: "26%" }}><b>bridge</b></span>
+                </div>
+                <figcaption>Clean image</figcaption>
+              </figure>
+              <figure>
+                <div className="frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/photos/lisbon.webp" alt="The same photo with a faint pattern of noise over it" loading="lazy" style={{ filter: "saturate(1.25) contrast(1.05)" }} />
+                  <span className="noise" aria-hidden="true" />
+                  <span className="box missed" style={{ left: "24%", top: "50%", width: "72%", height: "34%" }}><b>missed</b></span>
+                </div>
+                <figcaption>After the attack</figcaption>
+              </figure>
+            </div>
+            <p className="soft" style={{ fontSize: 13 }}>Illustration of the idea, not results from the paper.</p>
+            <p className="links">
+              <a href={adversarial.paper}>Paper, PDF</a>
+              <a href={adversarial.article}>Medium article</a>
+            </p>
+          </article>
+          <Sticker src="/people/running.webp" width={300} rotate={-2} className="side" style={{ left: "calc(50% - 150px)", bottom: -96 }} />
+        </div>
+      </section>
+
+      {/* writing */}
+      <section id="writing" aria-labelledby="wr-h" className="section wrap" style={{ paddingTop: "calc(var(--section) + 32px)" }}>
+        <div className="section-head">
+          <h2 id="wr-h">Writing</h2>
+          <a href={person.medium}>All 14 articles</a>
+        </div>
+        <div className="writing">
+          <div className="clips">
+            {dailyClips.map((c, i) => {
+              const pos = [
+                { left: 0, top: 0, width: "56%", r: "-2deg", fs: 30 },
+                { right: 0, top: 120, width: "52%", r: "2.5deg", fs: 26 },
+                { left: "6%", top: 318, width: "50%", r: "-1deg", fs: 28 },
+              ][i];
+              return (
+                <a key={c.href} href={c.href} className="clip" style={{ left: pos.left, right: pos.right, top: pos.top, width: pos.width, ["--r" as string]: pos.r }}>
+                  <span className="clip-head">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/logos/tuftsdaily-icon.svg" alt="" />
+                    <span className="pub">The Tufts Daily</span>
+                    <span className="date tn">{c.date}</span>
+                  </span>
+                  <span className="hl" style={{ fontSize: pos.fs }}>{c.title}</span>
+                </a>
+              );
+            })}
+            <Sticker src="/people/falling-grid-4.webp" width={92} rotate={-8} style={{ right: "6%", top: 330 }} />
+          </div>
+          <div className="medium on-pink">
+            <p className="kicker soft" style={{ margin: "0 0 8px", fontFamily: "var(--font-mono)", fontSize: 13 }}>On Medium</p>
+            <ul>
+              {mediumPosts.map((m) => (
+                <li key={m.href}>
+                  <a href={m.href}>{m.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* campus */}
+      <section aria-labelledby="campus-h" className="section wrap campus">
+        <div>
+          <h2 id="campus-h" className="h-section" style={{ marginBottom: 48 }}>
+            On campus
+          </h2>
+          <ul className="roles">
+            {campus.map((c) => (
+              <li key={c.name}>
+                <span>
+                  <b>{c.name}</b>
+                  <span className="muted">{c.role}</span>
+                </span>
+                <span className="label">{c.where}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="muted pretty" style={{ margin: "32px 0 0", maxWidth: "36em" }}>
+            {offTheClock}
           </p>
-          
-          
-      </section>
-      <section className="flex flex-wrap items-center justify-between gap-4">
-        {/* Email */}
-        <a
-          href="mailto:hande_naz.kavas@tufts.edu"
-          className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors"
-        >
-          {/* Simple envelope icon using text – you can replace with an SVG/Icon later */}
-          <span className="text-lg">✉️</span>
-          <span>hande_naz.kavas@tufts.edu</span>
-        </a>
-        {/*snake game */}
-        <div className="mt-6">
-        <SnakeGameLauncher />
-       </div>
-        {/* Resume button */}
-        <Link
-          href="/resume"
-          className="inline-flex items-center gap-2 rounded-full border border-gray-500 px-4 py-2 text-sm font-medium text-gray-100 hover:bg-gray-100 hover:text-black transition-colors"
-        >
-          <span>View résumé</span>
-          <span className="text-xs">↗</span>
-        </Link>
-      </section>
-
-
-      
-
-      <section className="my-20">
-        <h2 className="text-3xl font-bold mb-6">Projects</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          <div
-            onClick={() => setIsOpen(true)}
-            className="border rounded-xl p-6 hover:shadow-lg cursor-pointer"
-          >
-            <h3 className="text-xl font-semibold mb-2">
-              YOLO vs Faster R-CNN Adversarial Research
-            </h3>
-            <p>
-              Empirical study comparing adversarial vulnerabilities in autonomous
-              vehicle perception pipelines.
-            </p>
-
-          </div>
-          <Link href="/audia" className="border rounded-xl p-6 hover:shadow-lg">
-            <h3 className="text-xl font-semibold mb-2">Audia</h3>
-            <p>
-            A mood-based music recommendation system powered by EEG data and
-            machine learning.
-            </p>
-          </Link> 
-
-          {/* <Link href="#" className="border rounded-xl p-6 hover:shadow-lg">
-            <h3 className="text-xl font-semibold mb-2">YOLO vs Faster R-CNN Adversarial Research</h3>
-            <p>
-            Empirical study comparing adversarial vulnerabilities in autonomous
-            vehicle perception pipelines.
-            </p>
-          </Link> */}
-
-          <Link href="http://gonullubul.com" className="border rounded-xl p-6 hover:shadow-lg">
-            <h3 className="text-xl font-semibold mb-2">Gonullubul</h3>
-            <p>
-            MERN volunteering platform connecting NGOs with youth communities.
-            </p>
-          </Link>
-          <Link href="/photography" className="border rounded-xl p-6 hover:shadow-lg">
-            <h3 className="text-xl font-semibold mb-2">Photography Portfolio</h3>
-            <p>
-            170k+ views on Pexels showcasing social storytelling through
-            documentary photography.
-            </p>
-          </Link>
         </div>
-      </section>
-
-      {isOpen && (
-        <div
-          onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50"
-        >
-          {/* Stop propagation so clicks inside modal don’t close it */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl shadow-2xl p-4 w-[90%] md:w-[70%] lg:w-[60%] h-[80%] relative"
-          >
-            {/* Close button */}
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-3 right-3 text-black text-xl font-bold hover:text-gray-700"
-            >
-              
-            </button>
-
-            {/* PDF Viewer */}
-            <iframe
-              src="/research.pdf"
-              className="w-full h-full rounded-lg"
-            ></iframe>
-          </div>
-        </div>
-      )}
-
-      <section className="my-20">
-        <div className="mb-6 flex items-baseline justify-between">
-          <h2 className="text-3xl font-bold">Articles</h2>
-          <p className="text-xs uppercase tracking-wide text-gray-500">
-            13+ published pieces
+        <aside className="tks-card" aria-label="Before Tufts">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logos/tks.svg" alt="The Knowledge Society" style={{ display: "block", height: 22, width: "auto", marginBottom: 18 }} />
+          <p style={{ margin: "0 0 10px", fontWeight: 600 }}>{tks.title}</p>
+          <p className="muted pretty" style={{ margin: "0 0 16px", fontSize: 15 }}>
+            {tks.body}
           </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {/* 0 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://www.tuftsdaily.com/article/2025/12/nextbrain-an-ai-powered-brain-atlas"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  NextBrain: An AI-powered brain atlas
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in Tufts Daily
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-          {/* 1 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://pub.aimind.so/decrypting-words-using-muse-2-c3a3da632219"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Decrypting Words Using Muse-2
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in AI Mind
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 2 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/gitconnected/fooling-autonomous-cars-via-white-box-attacks-2774174c478e"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Fooling Autonomous Cars Via White Box Attacks
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in Level Up Coding
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 3 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://www.tuftsdaily.com/article/2025/10/accessible-low-cost-biomedical-innovations-at-tufts-research-lab"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Accessible, low-cost biomedical innovations at Tufts’ research lab
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in Tufts Daily
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 4 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://www.tuftsdaily.com/article/2025/09/keeping-inner-thoughts-private"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Keeping inner thoughts ‘private’
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in Tufts Daily
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 5 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/merging-synapses/what-is-optogenetics-c7f7ae296494"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  What is Optogenetics?
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in Merging Synapses
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 6 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/merging-synapses/technical-review-of-bci-part-1-fnirs-76711bf5a32f"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Technical Review of BCI — Part 1: fNIRS
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Published in Merging Synapses
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 7 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/figure-3-0-would-you-like-a-robot-maid-1a338b07d066"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Figure 3.0 — Would you like a ‘Robot Maid’?
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 8 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/thought-communications-decoding-inner-speech-80cbae2fcba5"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Thought Communications: Decoding Inner Speech
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 9 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/can-code-replace-the-human-body-neuroprosthetics-92c05578e824"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Can code replace the human body? — Neuroprosthetics
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 10 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/breaking-with-the-past-how-knowledge-benefits-from-letting-go-801667dc0930"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Breaking with the Past: How Knowledge Benefits from Letting Go
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 11 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/how-i-used-vector-math-and-trigonometry-to-plan-a-real-life-transatlantic-sailing-trip-a3892f48c495"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  How I Used Vector Math and Trigonometry to Plan a Real-Life Transatlantic Sailing Trip
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 12 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/understanding-the-vulnerabilities-of-ai-systems-661ae7e43a13"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  Adversarial Attacks and CNN Manipulations: Understanding the Vulnerabilities of AI
-                  Systems
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
-
-          {/* 13 */}
-          <article className="group rounded-xl border border-gray-800/60 bg-black/40 p-4 transition hover:border-gray-400/80 hover:bg-black/70">
-            <Link
-              href="https://medium.com/@handenazkavas/what-are-brain-computer-interfaces-e485a2284652"
-              className="flex items-start justify-between gap-3"
-              target="_blank"
-            >
-              <div>
-                <h3 className="text-sm font-medium leading-snug group-hover:underline">
-                  What are Brain-Computer Interfaces
-                </h3>
-                <p className="mt-1 inline-flex items-center rounded-full bg-gray-800/70 px-2 py-0.5 text-xs font-light italic text-gray-200">
-                  Self-published
-                </p>
-              </div>
-              <span className="mt-1 text-xs opacity-0 transition group-hover:opacity-100">
-                ↗
-              </span>
-            </Link>
-          </article>
+          <p className="links" style={{ fontSize: 14 }}>
+            {tks.links.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </p>
+          <Hidden id="tks" src="/people/falling-grid-5.webp" width={40} rotate={-20} style={{ right: -10, top: -22 }} />
+        </aside>
+        <div className="crowd" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/people/hands-up.webp" alt="" data-person="" loading="lazy" />
         </div>
       </section>
 
-     <section className="border-t border-gray-900 pt-8 text-center space-y-3">
-        <p className="text-sm text-gray-300">
-          Even though most of it is human-made, Chat GPT 5.1 has been of help for debugging and designing this website. 
-        </p>
-       
+      {/* photos */}
+      <section id="photos" aria-labelledby="ph-h" className="photos" style={{ position: "relative" }}>
+        <div className="section-head wrap" style={{ marginBottom: 48 }}>
+          <div>
+            <h2 id="ph-h" style={{ marginBottom: 12 }}>
+              Photos
+            </h2>
+            <p className="muted" style={{ margin: 0 }}>
+              Istanbul, Lisbon and the Turkish coast. Viewed {photoCount} times on Pexels.
+            </p>
+          </div>
+          <Link href="/arts">See them all on the Arts page</Link>
+        </div>
+        <div className="sprockets" aria-hidden="true" />
+        <div className="strip">
+          {photos.map((p, i) => (
+            <a key={p.src} href={p.href}>
+              <span className="label" style={{ display: "block", marginBottom: 6 }}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.src} alt={p.alt} loading="lazy" style={{ width: Math.round((300 * p.w) / p.h) > 420 ? 420 : Math.round((300 * p.w) / p.h) }} />
+              <span className="cap">{p.cap}</span>
+            </a>
+          ))}
+        </div>
+        <div className="sprockets" aria-hidden="true" />
+        <Hidden id="photos" src="/people/falling-grid-3.webp" width={34} rotate={-6} style={{ right: "3%", bottom: 30 }} />
       </section>
 
-    </main>
-  )
+      {/* ending */}
+      <section id="contact" aria-labelledby="end-h" className="section wrap">
+        <div className="ending">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/photos/the-end.webp" alt="A vintage title card reading The End" loading="lazy" style={{ display: "block", width: "100%" }} />
+          <div>
+            <h2 id="end-h" className="bd">
+              {ending}
+            </h2>
+            <p className="email-row">
+              <a href={`mailto:${person.email}`}>{person.email}</a>
+              <CopyEmail email={person.email} />
+            </p>
+            <div className="cta-row">
+              <a href={`mailto:${person.email}`} className="btn btn-primary">
+                Email Hande
+              </a>
+              <ResumeButton pdf={person.resumePdf} cvHref="/cv" className="btn btn-secondary" />
+            </div>
+            <p style={{ marginTop: 24 }}>
+              <Links />
+            </p>
+          </div>
+        </div>
+      </section>
+      <DanceFloor
+        dancers={[
+          { src: "/people/dancers-1.webp", width: 120, left: "14%" },
+          { src: "/people/dancers-3.webp", width: 84, left: "36%" },
+          { src: "/people/dancers-4.webp", width: 92, left: "56%" },
+          { src: "/people/dancers-2.webp", width: 100, right: "14%" },
+        ]}
+      />
+    </>
+  );
 }

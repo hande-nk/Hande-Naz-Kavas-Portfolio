@@ -4,7 +4,8 @@ import Link from "next/link";
 
 export default function AudiaPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-16 space-y-16">
+    <div className="audia-night">
+    <div className="mx-auto max-w-4xl px-4 py-16 space-y-16">
         <div className="mb-6">
         <Link
           href="/"
@@ -50,7 +51,7 @@ export default function AudiaPage() {
           <h2 className="mb-3 text-lg font-semibold">The problem</h2>
           <p className="text-sm text-gray-300">
             We get stuck in the same playlists. You might be looping a genre for
-            too long, or you know you want different energy—but you can’t quite
+            too long, or you know you want different energy, but you can’t quite
             put your finger on the exact song.
           </p>
           <p className="mt-3 text-sm text-gray-300">
@@ -71,7 +72,7 @@ export default function AudiaPage() {
           <p className="mt-3 text-sm text-gray-200">
             Whether you&apos;re on a 5-minute class break, a 4-hour lock-in
             study session, or a 5 AM workout, Audia continuously adapts the BPM,
-            intensity, and style of your music in real time—so you don&apos;t
+            intensity, and style of your music in real time, so you don&apos;t
             have to.
           </p>
         </div>
@@ -129,7 +130,7 @@ export default function AudiaPage() {
         </div>
         <p className="max-w-xl text-xs md:text-sm text-gray-400">
           Audia aims to be emotionally aware, context-sensitive, and
-          privacy-preserving—tuned to your brain and your goals, not just your
+          privacy-preserving: tuned to your brain and your goals, not just your
           streaming history.
         </p>
       </section>
@@ -216,7 +217,7 @@ export default function AudiaPage() {
               <p className="font-medium text-gray-200">Key decisions</p>
               <ul className="list-disc pl-4 text-gray-300">
                 <li>
-                  Build custom hardware vs. leverage existing BCI platforms
+                  Build custom hardware vs. use existing BCI platforms
                   (e.g. Emotiv, Muse).
                 </li>
                 <li>Headset vs. in-ear (AirPods-style) form factor.</li>
@@ -372,6 +373,7 @@ export default function AudiaPage() {
           Email Hande about Audia
         </a>
       </section>
-    </main>
+    </div>
+    </div>
   );
 }
