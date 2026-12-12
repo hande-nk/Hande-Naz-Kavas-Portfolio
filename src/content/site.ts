@@ -177,7 +177,13 @@ export const cv = {
       tile: { src: "/logos/bcg.svg", bg: "light", w: 32 } as Tile,
       points: [
         "Worked on AI automation and transformation systems with the Istanbul technology consulting team.",
-        "Received a part-time offer at the end of the internship.",
+        "• Supported an enterprise AI transformation and agentic AI proof of concept for a large automotive OEM",
+        "• Led quality assurance across client-facing deliverables and solution design; validating process flows",
+        " agent logic, and edge-case handling for accuracy and consistency before release",
+        "• Mapped end-to-end as-is processes, identifying decision points, manual handoffs,",
+        " and automation opportunities",
+        "• Contributed to PoC scoping, data requirements, and success-criteria definition",
+        "• Prepared and supported client workshops, consolidating outcomes into decisions and action items",
       ],
     },
     {
