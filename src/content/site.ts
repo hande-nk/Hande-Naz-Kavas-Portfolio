@@ -212,7 +212,6 @@ export const cv = {
     "Researcher, Tufts HCI Lab.",
     "Mentor, Technovation: mentored 70+ girls through NGO-run coding workshops, 2022 to 2025.",
     "Taught coding to middle schoolers from low-income families every year of high school.",
-    "Two-time National Computer Olympiad finalist.",
   ],
   languages: "Turkish, English, Spanish (A2 DELE)",
   tech: "Python, TypeScript, JavaScript, React, Next.js, Node, Express, MongoDB, Tailwind, Drizzle ORM, Swift",
