@@ -173,7 +173,7 @@ export const cv = {
     {
       org: "Boston Consulting Group (BCG Platinion)",
       role: "Technology Consulting Intern",
-      when: "Istanbul, Summer 2026",
+      when: "Summer 2026",
       tile: { src: "/logos/bcg.svg", bg: "light", w: 32 } as Tile,
       points: [
         "Worked on AI automation and transformation systems with the Istanbul technology consulting team.",
