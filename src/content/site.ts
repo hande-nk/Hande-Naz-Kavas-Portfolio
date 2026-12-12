@@ -74,7 +74,7 @@ export const campus = [
   { name: "Women in Computer Science", role: ", Event Coordinator on the E-Board", where: "Tufts" },
   { name: "Tufts Students of Turkey", role: ", Treasurer", where: "Tufts" },
   { name: "Technovation", role: ", mentor to 70+ girls in coding workshops", where: "2022 to 2025" },
-  { name: "National Computer Olympiad", role: ", two-time finalist", where: "High school" },
+  { name: "TUBITAK Istanbul Science Olympiad", role: ", two-time finalist", where: "High school" },
 ];
 
 export const offTheClock =
