@@ -31,7 +31,7 @@ export const work = [
     when: ["Summer 2026", "Istanbul"],
     tile: { src: "/logos/bcg.svg", bg: "light", w: 40 } as Tile,
     body: [
-      "Worked with the Istanbul technology consulting team on AI automation and transformation systems. Received a part-time offer at the end of the internship.",
+      "Worked with the Istanbul technology consulting team on AI automation and transformation systems. Led Quality Assurance.",
     ],
   },
   {
@@ -57,7 +57,7 @@ export const work = [
     role: "Science Writer",
     when: ["2025 to now", "Tufts University"],
     tile: { src: "/logos/tuftsdaily-icon.svg", bg: "full" } as Tile,
-    body: ["Report on brain research, AI and biomedical work coming out of Tufts labs."],
+    body: ["Report on brain research, AI and phsics work coming out of Tufts labs."],
   },
 ];
 
