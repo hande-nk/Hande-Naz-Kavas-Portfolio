@@ -10,12 +10,12 @@ export const person = {
   linkedin: "", // add the LinkedIn URL here and the link appears everywhere
   pexels: "", // add the Pexels profile URL here
   resumePdf: "/resume.pdf", // drop the PDF into /public with this name
-  lede: "I study computer science at Tufts, lead a 15-person engineering team at JumboCode, and spent last summer as a technology consulting intern at Boston Consulting Group (BCG Platinion).",
+  lede: "I study computer science at Tufts and lead a 15-person engineering team at JumboCode. Last summer I was a technology consulting intern at Boston Consulting Group (BCG Platinion).",
 };
 
 export const nav = [
   { href: "/#work", label: "Work", id: "work" },
-  { href: "/#projects", label: "Projects", id: "projects" },
+  { href: "/projects", label: "Projects", id: "projects" },
   { href: "/#writing", label: "Writing", id: "writing" },
   { href: "/#photos", label: "Photos", id: "photos" },
   { href: "/cv", label: "CV", id: "cv" },
@@ -79,26 +79,6 @@ export const campus = [
 
 export const offTheClock =
   "Off the clock I swim, sail with my father every other summer, practise piano with Chopin as the goal, and play tennis.";
-
-export const plate = {
-  status: "In progress, 2026",
-  line: "A social health app for Tufts students. Snap your plate and Plate matches it to that day's menu at Carm, Dewick or Hodgdon, logs the dishes and servings, and remembers how you rated lunch.",
-  why: "It is built to help you feel better on a hard week, not to count calories.",
-};
-
-export const blink = {
-  status: "2023 to 2024, shipped",
-  line: "Communication for people who cannot speak. Blinks become Morse code and Morse code becomes speech, read from a consumer headband in Python. A team in France asked to use it.",
-  how: "A short blink is a dot, a long blink is a dash, and a pause ends the letter. The decoder on the Arts page works with your space bar.",
-  writeup: "https://bit.ly/bciproject",
-};
-
-export const adversarial = {
-  status: "Research paper",
-  line: "How YOLO and Faster R-CNN, two object detectors used in self-driving cars, break when an image is changed in ways a person would never notice.",
-  paper: "/research.pdf",
-  article: "https://medium.com/gitconnected/fooling-autonomous-cars-via-white-box-attacks-2774174c478e",
-};
 
 export const dailyClips = [
   {
@@ -200,7 +180,7 @@ export const cv = {
     { org: "Exportal", text: ", Intern, summer 2023. Collected and labeled data to train supervised AI models." },
   ],
   projects: [
-    { name: "Plate", text: ", in progress. A social health app for Tufts dining: snap a plate and it matches that day's menu at Carm, Dewick or Hodgdon to log dishes and servings." },
+    { name: "Plate", text: ", in progress. A food journal for Tufts dining: it recognizes a dish from a photo, on the phone, and learns which food helps you feel better." },
     { name: "Blink-to-speech", text: ", 2023 to 2024. A Python pipeline that turns blinks into Morse code and speaks the words, for people who cannot speak." },
     { name: "Adversarial attacks on self-driving perception", text: ", research. An empirical study of how YOLO and Faster R-CNN break under adversarial attacks." },
   ],

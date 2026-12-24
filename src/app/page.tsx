@@ -2,13 +2,11 @@ import Link from "next/link";
 import Sticker from "@/components/Sticker";
 import Hidden from "@/components/Hidden";
 import Tile from "@/components/Logo";
-import PlatePhones from "@/components/PlatePhones";
 import ResumeButton from "@/components/ResumeButton";
 import CopyEmail from "@/components/CopyEmail";
 import DanceFloor from "@/components/DanceFloor";
-import {
-  adversarial, blink, campus, dailyClips, ending, mediumPosts, offTheClock, person, photoCount, photos, plate, tks, work,
-} from "@/content/site";
+import { campus, dailyClips, ending, mediumPosts, offTheClock, person, photoCount, photos, tks, work } from "@/content/site";
+import { projects } from "@/content/projects";
 
 function Links({ dim = true }: { dim?: boolean }) {
   return (
@@ -20,31 +18,61 @@ function Links({ dim = true }: { dim?: boolean }) {
   );
 }
 
+/* eslint-disable @next/next/no-img-element */
+const tiles: Record<string, React.ReactNode> = {
+  midi: <img src="/projects/midi-monitor.webp" alt="" loading="lazy" style={{ objectPosition: "50% 60%" }} />,
+  plate: (
+    <div className="tile-phones">
+      <img src="/projects/plate-home.webp" alt="" loading="lazy" />
+      <img src="/projects/plate-week.webp" alt="" loading="lazy" />
+    </div>
+  ),
+  water: <img src="/projects/water-cup.webp" alt="" loading="lazy" style={{ objectPosition: "50% 55%" }} />,
+};
+/* eslint-enable @next/next/no-img-element */
+
 export default function Home() {
   return (
     <>
       {/* hero */}
       <section aria-labelledby="name" className="hero wrap">
-        <div>
-          <h1 id="name" className="bd">
-            Hande Naz Kavas
-          </h1>
+        <h1 id="name" className="bd">
+          Hande Naz Kavas
+        </h1>
+        <div className="hero-copy">
           <p className="lede">{person.lede}</p>
           <div className="cta-row">
-            <ResumeButton pdf={person.resumePdf} cvHref="/cv"  />
-            <a href="#contact" className="btn btn-secondary">
-              Email me
-            </a>
-            <Links />
+            <ResumeButton pdf={person.resumePdf} cvHref="/cv" />
+            <a href="#contact">Email me</a>
+            <a href={person.github}>GitHub</a>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="hero-block" aria-hidden="true" />
+        <div className="hero-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero-me" src="/people/hande.webp" alt="Hande Naz Kavas, smiling, in glasses and a black top" width={643} height={900} fetchPriority="high" />
-          <Sticker src="/people/looking-up.webp" width="46%" rotate={-3} style={{ left: "-6%", bottom: 0 }} />
-          <Sticker src="/people/falling-grid-7.webp" width="22%" rotate={9} style={{ left: "2%", top: 0 }} />
+          <img src="/people/hande-portrait.webp" alt="Hande Naz Kavas, smiling, in glasses and a black top" width={607} height={860} fetchPriority="high" />
         </div>
+      </section>
+
+      {/* projects */}
+      <section id="projects" aria-labelledby="proj-h" className="home-projects wrap">
+        <div className="section-head">
+          <h2 id="proj-h">Projects</h2>
+          <Link href="/projects">See all five</Link>
+        </div>
+        <ul>
+          {projects
+            .filter((p) => p.href)
+            .map((p) => (
+              <li key={p.id}>
+                <Link href={p.href!}>
+                  {tiles[p.id]}
+                  <b>{p.title}</b>
+                  <span>{p.short}</span>
+                </Link>
+              </li>
+            ))}
+        </ul>
+        <Hidden id="plate" src="/people/falling-grid-2.webp" width={34} rotate={8} style={{ right: "1.2%", bottom: 8 }} />
       </section>
 
       {/* logos */}
@@ -104,91 +132,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* projects */}
-      <section id="projects" aria-labelledby="proj-h" className="section wrap">
-        <div className="section-head">
-          <h2 id="proj-h">Projects</h2>
-        </div>
-        <article className="panel plate-panel on-mustard">
-          <Sticker src="/people/falling-grid-9.webp" width={140} rotate={-6} className="side" style={{ left: "38%", top: -70 }} />
-          <Hidden id="plate" src="/people/falling-grid-2.webp" width={34} rotate={8} style={{ right: 18, bottom: 14 }} />
-          <div>
-            <p className="kicker soft">{plate.status}</p>
-            <h3>Plate</h3>
-            <p className="big">{plate.line}</p>
-            <p className="soft pretty" style={{ marginBottom: 32 }}>
-              {plate.why}
-            </p>
-            <Link href="/projects/plate" className="btn btn-dark">
-              Read the case study
-            </Link>
-          </div>
-          <div>
-            <PlatePhones />
-            <p className="phones-note soft">Screens from the design, with sample data</p>
-          </div>
-        </article>
-
-        <div className="project-pair">
-          <article className="panel on-cobalt">
-            <p className="kicker soft tn">{blink.status}</p>
-            <h3>Blink-to-speech</h3>
-            <p className="big">{blink.line}</p>
-            <div className="morse" role="img" aria-label="Four short blinks and two short blinks decode to the letters H and I">
-              <svg aria-hidden="true" width="46" height="28" viewBox="0 0 46 28" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round">
-                <path d="M2 14C9 4 37 4 44 14C37 24 9 24 2 14Z" />
-                <circle cx="23" cy="14" r="5" />
-              </svg>
-              <span className="dots"><i className="dot" /><i className="dot" /><i className="dot" /><i className="dot" /></span>
-              <span className="dots"><i className="dot" /><i className="dot" /></span>
-              <span className="word">HI</span>
-            </div>
-            <p className="soft pretty" style={{ fontSize: 15 }}>{blink.how}</p>
-            <p className="links">
-              <a href={blink.writeup}>Write-up</a>
-              <Link href="/arts#games">Try the decoder</Link>
-            </p>
-          </article>
-          <article className="panel on-mint">
-            <p className="kicker soft">{adversarial.status}</p>
-            <h3>Adversarial perception</h3>
-            <p className="big">{adversarial.line}</p>
-            <div className="detect">
-              <figure>
-                <div className="frame">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/photos/lisbon.webp" alt="A sailboat on the Tagus under a suspension bridge" loading="lazy" />
-                  <span className="box" style={{ left: "24%", top: "50%", width: "72%", height: "34%" }}><b>boat</b></span>
-                  <span className="box below" style={{ left: "2%", top: "4%", width: "96%", height: "26%" }}><b>bridge</b></span>
-                </div>
-                <figcaption>Clean image</figcaption>
-              </figure>
-              <figure>
-                <div className="frame">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/photos/lisbon.webp" alt="The same photo with a faint pattern of noise over it" loading="lazy" style={{ filter: "saturate(1.25) contrast(1.05)" }} />
-                  <span className="noise" aria-hidden="true" />
-                  <span className="box missed" style={{ left: "24%", top: "50%", width: "72%", height: "34%" }}><b>missed</b></span>
-                </div>
-                <figcaption>After the attack</figcaption>
-              </figure>
-            </div>
-            <p className="soft" style={{ fontSize: 13 }}>Illustration of the idea, not results from the paper.</p>
-            <p className="links">
-              <a href={adversarial.paper}>Paper, PDF</a>
-              <a href={adversarial.article}>Medium article</a>
-            </p>
-          </article>
-          <Sticker src="/people/running.webp" width={300} rotate={-2} className="side" style={{ left: "calc(50% - 150px)", bottom: -96 }} />
-        </div>
-      </section>
-
       {/* writing */}
-      <section id="writing" aria-labelledby="wr-h" className="section wrap" style={{ paddingTop: "calc(var(--section) + 32px)" }}>
+      <section id="writing" aria-labelledby="wr-h" className="section wrap" >
         <div className="section-head">
           <h2 id="wr-h">Writing</h2>
           <a href={person.medium}>All 14 articles</a>
         </div>
+        <Hidden id="case" src="/people/falling-grid-9.webp" width={32} rotate={10} style={{ left: "1.4%", bottom: -20 }} />
         <div className="writing">
           <div className="clips">
             {dailyClips.map((c, i) => {

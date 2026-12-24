@@ -41,7 +41,6 @@ export default function Arts() {
         <Sticker className="side" src="/people/falling-grid-2.webp" width={120} rotate={6} style={{ left: "24%", top: 40 }} />
         <Sticker src="/people/looking-up.webp" width="min(360px, 46vw)" style={{ left: "5%", bottom: 0 }} />
         <Sticker className="side" src="/people/long-arm.webp" width={130} style={{ right: "16%", bottom: 0 }} />
-        <Sticker src="/people/hande.webp" alt="Hande's own cut-out, in the corner" width="min(150px, 30vw)" rotate={4} style={{ right: "3%", bottom: 0 }} />
         <h1 id="arts-h" className="bd">
           Arts
         </h1>

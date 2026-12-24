@@ -1,8 +1,9 @@
-import "@fontsource-variable/archivo";
+import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/bodoni-moda/opsz.css";
 import "@fontsource/courier-prime/400.css";
 import "@fontsource/courier-prime/700.css";
 import "./globals.css";
+import "./tech.css";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import SiteHeader from "@/components/SiteHeader";

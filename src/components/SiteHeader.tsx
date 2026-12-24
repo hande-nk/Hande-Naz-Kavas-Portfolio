@@ -16,6 +16,8 @@ export default function SiteHeader({ nav, brand, homeHref, pdf, cvHref }: Props)
   const path = usePathname() || "/";
   const seg = (id: string) => new RegExp(`/${id}(/|$)`).test(path);
   const home = !PAGES.some(seg);
+  const front = path === "/"; // her name is the headline there, so the header leaves it out
+  const tech = seg("projects");
   const [section, setSection] = useState<string>("work");
   // the menu belongs to the page it was opened on, so it closes itself after navigation
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -44,7 +46,7 @@ export default function SiteHeader({ nav, brand, homeHref, pdf, cvHref }: Props)
   };
 
   return (
-    <header className={`site-header${open ? " open" : ""}`}>
+    <header className={`site-header${open ? " open" : ""}${front ? " front" : ""}`}>
       <Link href={homeHref} className="brand" aria-label="Hande Naz Kavas, home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={brand} alt="" width={24} height={24} />
@@ -70,8 +72,8 @@ export default function SiteHeader({ nav, brand, homeHref, pdf, cvHref }: Props)
         ))}
       </nav>
       <div className="header-end">
-        <Clocks />
-        <ResumeButton label="Resume" className="btn btn-primary btn-sm" pdf={pdf} cvHref={cvHref} />
+        {!tech && <Clocks />}
+        {!front && <ResumeButton label="Resume" className={`btn ${tech ? "btn-secondary" : "btn-primary"} btn-sm`} pdf={pdf} cvHref={cvHref} />}
       </div>
     </header>
   );
